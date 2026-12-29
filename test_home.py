@@ -16,6 +16,22 @@ class HomeTests(unittest.TestCase):
             self.assertIn(b".text-3xl", css.data)
             self.assertIn(b".mt-4", css.data)
 
+    def test_section_pages(self):
+        pages = {
+            "/equipamentos": "Equipamentos",
+            "/consultoria": "Consultoria",
+            "/nutricao": "Nutrição",
+            "/saude": "Saúde",
+            "/musculacao": "Musculação",
+        }
+        for path, title in pages.items():
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                html = response.get_data(as_text=True)
+                self.assertIn(f"<title>{title}</title>", html)
+                self.assertIn('href="/"', html)
+
     def test_button(self):
         response = self.client.post("/clicked", headers={"HX-Request": "true"})
         self.assertEqual(response.status_code, 200)

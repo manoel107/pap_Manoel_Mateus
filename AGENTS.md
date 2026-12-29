@@ -15,7 +15,7 @@ Este é um site de fitness para uma Prova de Aptidão Profissional (PAP). O auto
 - `app.py` inicia o Flask e regista o Blueprint de `routes/home.py`. A página inicial é servida pelo Flask. Abrir o HTML diretamente ou pelo Live Server não processa o Jinja2.
 - `templates/base.html` contém a estrutura partilhada, a folha de estilos e o HTMX 2.0.11 via jsDelivr. O carregamento do HTMX requer acesso é Internet. Usa `url_for` para gerar caminhos.
 - `GET /` renderiza `templates/inicio.html`, que herda de `base.html` pelo bloco `content`. O botão de demonstração envia `POST /clicked`. O Flask devolve `templates/resposta.html` e o HTMX substitui `#response` com `outerHTML`.
-- O wireframe anterior foi apenas um teste. O design final ainda está em aberto. As páginas `equipamentos.html`, `consultoria.html`, `nutricao.html`, `saude.html` e `musculacao.html` estão vazias e ainda não têm rotas. A autenticação em `routes/auth.py` também está por implementar.
+- As rotas `/equipamentos`, `/consultoria`, `/nutricao`, `/saude` e `/musculacao` usam templates que herdam de `base.html`. A autenticação em `routes/auth.py` ainda está por implementar.
 - `static/css/input.css` é a origem do Tailwind CSS v4. Edita este ficheiro e as classes dos templates. O CLI gera `static/css/output.css` automaticamente. A deteção usa `source(none)` e declara `templates/` e `static/js/` explicitamente. Usa classes completas e ajusta os caminhos se adicionares outras fontes.
 - `static/images/` recebe imagens e `static/rive/` recebe animações. Os ficheiros `main.js`, `rive.js` e `animations.js` em `static/js/` estão vazios. Rive está planeado e GSAP é opcional. Nenhuma destas bibliotecas está integrada.
 - `database/schema.sql` ainda está vazio. Está previsto usar SQLite com Python e Letos para administração visual. Ainda não há ligação nem modelo de dados implementado. Mantém bases de dados locais, credenciais e ficheiros `.env` fora do Git.
@@ -34,7 +34,7 @@ Para trabalhar, abre dois terminais. No primeiro inicia o Flask e no segundo o T
 npm.cmd run dev
 ```
 
-Abre http://127.0.0.1:5000/. Verifica se os processos já estão ativos antes de iniciar outros. O Flask está sem recarregamento automático, pelo que alterações ao código Python exigem reiniciar o servidor.
+Abre http://127.0.0.1:5000/. Verifica se os processos já estão ativos antes de iniciar outros. O Flask usa o modo de desenvolvimento com recarregamento automático. Atualiza o navegador após guardar alterações.
 
 Numa instalação nova, com Python 3.13 e Node.js LTS disponíveis, prepara as dependências uma vez.
 
