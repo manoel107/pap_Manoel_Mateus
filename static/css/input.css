@@ -2,3 +2,19 @@
 
 @source "../../templates";
 @source "../js";
+
+.particle {
+  aspect-ratio: 1;
+  box-shadow: 0 0 6px #0e73b9;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15%, 85% { opacity: 0.85; }
+  100% { transform: translateY(-101vh); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle { animation-play-state: paused; }
+}

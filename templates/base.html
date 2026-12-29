@@ -11,7 +11,41 @@
       crossorigin="anonymous"
     ></script>
   </head>
-  <body class="p-4">
-    {% block content %}{% endblock %}
+  <body class="bg-[#0a0a0a] text-white">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      {% for i in range(100) %}
+        <span class="particle absolute top-full rounded-full bg-sky-400 max-sm:even:hidden"
+              style="left: {{ i }}%; width: {{ range(1, 4)|random }}px; animation-duration: {{ range(10, 26)|random }}s; animation-delay: -{{ range(1, 100)|random }}s"></span>
+      {% endfor %}
+    </div>
+
+    <nav class="flex flex-wrap items-center justify-between gap-3 px-4 py-4 text-sm font-medium sm:px-8 xl:grid xl:grid-cols-[1fr_auto_1fr]">
+      <a href="{{ url_for('home.index') }}" aria-label="Página inicial" class="w-fit">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Zelofit" class="w-32 sm:w-44 invert hue-rotate-180" />
+      </a>
+
+      <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 max-xl:order-last max-xl:w-full xl:gap-10">
+        {% for endpoint, label in [
+          ('home.equipment', 'Equipamentos'),
+          ('home.consulting', 'Consultoria'),
+          ('home.nutrition', 'Nutrição'),
+          ('home.health', 'Saúde/Bem-estar'),
+          ('home.strength_training', 'Musculação')
+        ] %}
+          <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}
+             class="relative -mx-2 rounded-lg border-b-2 border-transparent p-2 transition-colors duration-200 hover:bg-[#0e73b9]/10
+                    aria-[current=page]:text-[#0e73b9] aria-[current=page]:after:absolute after:inset-x-2 after:-bottom-1 after:h-0.5 after:-skew-x-45 after:bg-current">{{ label }}</a>
+        {% endfor %}
+      </div>
+
+      <div class="flex items-center gap-3 max-sm:text-xs justify-self-end">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=ginasios" class="hover:underline decoration-[#0e73b9] decoration-2 underline-offset-8">Encontre um ginásio</a>
+        <button disabled title="Em breve" class="rounded bg-[#0e73b9] px-3 py-2 text-white">Conta</button>
+      </div>
+    </nav>
+
+    <main class="p-4">
+      {% block content %}{% endblock %}
+    </main>
   </body>
 </html>
